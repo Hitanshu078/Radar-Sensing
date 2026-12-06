@@ -1,0 +1,17 @@
+session_id,label,object,frames_detected_%,acc_raw,acc_smooth,clutter_rule_%,no_detection_%
+human_P01_lying_still_2m,human,person,58.8,0.465,0.423,0.0,50.7
+human_P01_moving_across_grid,human,person,99.5,0.906,0.93,0.0,0.0
+human_P01_sitting_fidgeting_1.5-3m,human,person,99.8,0.221,0.214,0.0,0.0
+human_P01_sitting_fidgeting_2m,human,person,99.9,0.477,0.451,0.0,0.0
+human_P01_sitting_still_1.5-3m,human,person,99.8,0.743,0.729,0.0,0.0
+human_P01_sitting_still_3.5m,human,person,93.4,0.935,0.928,0.0,5.9
+human_P01_standing_still_1-3m,human,person,99.9,0.933,0.95,0.0,0.0
+human_P01_standing_still_1.5-3m_b,human,person,99.8,0.823,0.858,0.0,0.0
+human_P01_standing_still_3.5m,human,person,96.6,0.971,0.957,0.0,2.9
+human_P01_walking_3.5m,human,person,99.8,0.179,0.139,0.0,0.0
+human_P01_walking_diagonal,human,person,95.8,0.437,0.413,0.0,0.0
+human_P01_walking_left_to_right,human,person,97.8,0.205,0.173,0.0,2.4
+human_P01_walking_random_fast,human,person,93.1,0.213,0.041,0.0,0.0
+human_P01_walking_random_slow,human,person,93.2,0.378,0.354,0.0,6.3
+human_P01_walking_slowly,human,person,99.8,0.409,0.433,0.0,0.0
+human_P02_standing_still_2m,human,person,99.9,1.0,1.0,0.0,0.0

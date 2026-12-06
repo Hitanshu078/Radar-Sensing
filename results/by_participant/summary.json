@@ -1,0 +1,8 @@
+{
+  "group_by": "participant",
+  "balanced_acc_raw": 0.6035320088300221,
+  "balanced_acc_smoothed": 0.58719646799117,
+  "classifier_only": 0.6199546485260771,
+  "range_only_baseline": 0.7242630385487528,
+  "old_chrono_split": 0.939244951712028
+}

@@ -1,0 +1,30 @@
+CLASSIFICATION REPORT (Test Set — Chronological 30%)
+============================================================
+              precision    recall  f1-score   support
+
+       human     0.9571    0.9433    0.9501       899
+   non_human     0.8111    0.8521    0.8311       257
+
+    accuracy                         0.9230      1156
+   macro avg     0.8841    0.8977    0.8906      1156
+weighted avg     0.9247    0.9230    0.9237      1156
+
+CONFUSION MATRIX
+Labels: ['human', 'non_human']
+[[848  51]
+ [ 38 219]]
+
+FEATURE IMPORTANCES
+            feature  importance
+ speed_sign_changes    0.251287
+          speed_std    0.149183
+ spectral_peakiness    0.134072
+          speed_max    0.116995
+        path_length    0.081788
+           jitter_y    0.076156
+      dominant_freq    0.062981
+net_displacement_mm    0.043505
+           jitter_x    0.039145
+         speed_mean    0.030498
+    path_efficiency    0.007461
+zero_velocity_ratio    0.006926

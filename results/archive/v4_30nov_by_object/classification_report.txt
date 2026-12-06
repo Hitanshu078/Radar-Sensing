@@ -1,0 +1,52 @@
+EVALUATION: leave-one-object-out (no recording is ever in both train and test)
+Window 5.0s / step 1.0s / smoothing last 5 windows
+================================================================
+END-TO-END 'is a human present?' (clutter rules + classifier)
+Balanced accuracy (raw windows):      0.2659
+Balanced accuracy (smoothed, causal): 0.2678
+
+              precision    recall  f1-score   support
+
+       human     0.0000    0.0000    0.0000         0
+    no_human     1.0000    0.2678    0.4225      1038
+
+    accuracy                         0.2678      1038
+   macro avg     0.5000    0.1339    0.2112      1038
+weighted avg     1.0000    0.2678    0.4225      1038
+
+CONFUSION MATRIX (smoothed) labels=['human', 'no_human']
+[[  0   0]
+ [760 278]]
+
+Classifier alone (human vs moving non-human): balanced acc 0.0950
+
+SANITY CHECKS
+  range-only baseline balanced acc: 0.3076
+  old within-session split (optimistic): 0.9412
+  human windows removed by clutter rule: 0.0%
+  untestable groups (single-class training): ['person']
+
+PER-SESSION
+             session_id     label         object  frames_detected_%  acc_raw  acc_smooth  clutter_rule_%  no_detection_%  false_alarms_per_min  false_alarm_time_%
+  session_cloth_hanging non_human          cloth               99.7    0.000       0.000             0.0             0.0                  0.40               100.0
+session_cloth_hanging_2 non_human          cloth               86.0    0.135       0.146             0.0            13.5                  0.31                85.4
+     session_empty_room non_human static_clutter                0.9    1.000       1.000             0.0           100.0                  0.00                 0.0
+      session_fanspeed1 non_human            fan               96.9    0.020       0.040             0.0             2.0                  0.57                96.0
+      session_fanspeed3 non_human            fan               99.0    0.576       0.568             0.0             0.0                  3.77                43.2
+      session_fanspeed4 non_human            fan               95.2    0.012       0.000             0.0             1.2                  0.35               100.0
+session_pendulum_bottle non_human       pendulum               98.4    0.008       0.016             0.0             0.8                  0.45                98.4
+
+FEATURE IMPORTANCES (final model)
+          feature  importance
+   doppler_excess    0.230669
+   sign_flip_rate    0.160916
+ radial_spread_mm    0.130527
+      moving_frac    0.127911
+            v_std    0.074294
+        v_absmean    0.073282
+   net_vs_doppler    0.064426
+radial_speed_mm_s    0.052670
+         v_r_corr    0.042676
+    az_spread_deg    0.037333
+        jump_frac    0.004986
+         coverage    0.000311

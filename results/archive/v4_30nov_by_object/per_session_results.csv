@@ -1,0 +1,8 @@
+session_id,label,object,frames_detected_%,acc_raw,acc_smooth,clutter_rule_%,no_detection_%,false_alarms_per_min,false_alarm_time_%
+session_cloth_hanging,non_human,cloth,99.7,0.0,0.0,0.0,0.0,0.4,100.0
+session_cloth_hanging_2,non_human,cloth,86.0,0.135,0.146,0.0,13.5,0.31,85.4
+session_empty_room,non_human,static_clutter,0.9,1.0,1.0,0.0,100.0,0.0,0.0
+session_fanspeed1,non_human,fan,96.9,0.02,0.04,0.0,2.0,0.57,96.0
+session_fanspeed3,non_human,fan,99.0,0.576,0.568,0.0,0.0,3.77,43.2
+session_fanspeed4,non_human,fan,95.2,0.012,0.0,0.0,1.2,0.35,100.0
+session_pendulum_bottle,non_human,pendulum,98.4,0.008,0.016,0.0,0.8,0.45,98.4

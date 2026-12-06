@@ -1,0 +1,59 @@
+EVALUATION: leave-one-session_id-out (no recording is ever in both train and test)
+Window 5.0s / step 1.0s / smoothing last 5 windows
+================================================================
+END-TO-END 'is a human present?' (clutter rules + classifier)
+Balanced accuracy (raw windows):      0.7663
+Balanced accuracy (smoothed, causal): 0.7665
+
+              precision    recall  f1-score   support
+
+       human     0.8493    0.9529    0.8981      1614
+    no_human     0.8322    0.5800    0.6836       650
+
+    accuracy                         0.8458      2264
+   macro avg     0.8407    0.7665    0.7908      2264
+weighted avg     0.8444    0.8458    0.8365      2264
+
+CONFUSION MATRIX (smoothed) labels=['human', 'no_human']
+[[1538   76]
+ [ 273  377]]
+
+Classifier alone (human vs moving non-human): balanced acc 0.6926
+
+SANITY CHECKS
+  range-only baseline balanced acc: 0.9852
+  old within-session split (optimistic): 0.9564
+  human windows removed by clutter rule: 0.0%
+
+PER-SESSION
+                     session_id     label         object  frames_detected_%  acc_raw  acc_smooth  clutter_rule_%  no_detection_%  false_alarms_per_min  false_alarm_time_%
+             session_empty_room non_human static_clutter                0.9    1.000       1.000             0.0           100.0                  0.00                 0.0
+              session_fanspeed1 non_human            fan               96.9    0.027       0.044             0.0             2.7                  0.51                95.6
+              session_fanspeed3 non_human            fan               99.0    0.955       0.962             0.0             0.0                  0.37                 3.8
+              session_fanspeed4 non_human            fan               95.2    0.212       0.159             0.0             1.6                  2.48                84.1
+            session_lying_still     human         person               58.8    0.512       0.512             0.0            48.8                   NaN                 NaN
+     session_moving_across_grid     human         person               99.5    0.979       0.986             0.0             0.0                   NaN                 NaN
+     session_sittingstill_close     human         person               99.8    0.994       1.000             0.0             0.0                   NaN                 NaN
+  session_sittingstill_movement     human         person               99.8    0.810       0.871             0.0             0.0                   NaN                 NaN
+          session_standingstill     human         person               99.9    1.000       1.000             0.0             0.0                   NaN                 NaN
+session_standingstill_different     human         person               99.8    1.000       1.000             0.0             0.0                   NaN                 NaN
+     session_walking_diagonally     human         person               95.8    0.986       1.000             0.0             0.0                   NaN                 NaN
+    session_walking_lefttoright     human         person               97.8    0.951       0.972             0.0             2.8                   NaN                 NaN
+     session_walking_randomfast     human         person               93.1    0.985       1.000             0.0             1.5                   NaN                 NaN
+     session_walking_randomslow     human         person               93.2    0.937       0.930             0.0             5.6                   NaN                 NaN
+          session_walkingslowly     human         person               99.8    1.000       1.000             0.0             0.0                   NaN                 NaN
+
+FEATURE IMPORTANCES (final model)
+          feature  importance
+   net_vs_doppler    0.194549
+   doppler_excess    0.173475
+   sign_flip_rate    0.169640
+         v_r_corr    0.110121
+      moving_frac    0.075731
+            v_std    0.070184
+        v_absmean    0.067354
+    az_spread_deg    0.066790
+ radial_spread_mm    0.048255
+radial_speed_mm_s    0.015063
+        jump_frac    0.008136
+         coverage    0.000703

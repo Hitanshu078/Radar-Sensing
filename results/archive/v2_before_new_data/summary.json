@@ -1,0 +1,8 @@
+{
+  "group_by": "session_id",
+  "balanced_acc_raw": 0.7662644171194357,
+  "balanced_acc_smoothed": 0.7664560099132589,
+  "classifier_only": 0.6926196050863695,
+  "range_only_baseline": 0.9852098722738432,
+  "old_chrono_split": 0.9563808574277168
+}

@@ -1,0 +1,25 @@
+session_id,label,object,activity,participant,distance_m,hz,use,recorded,original_folder,notes
+empty_room,non_human,static_clutter,empty room,none,,19,1,2026-11-13,empty-room,first 60 s = clutter-map calibration; fixed reflection at (-2.7 m; 6.9 m)
+nonhuman_ceiling_fan_speed1_4.2m,non_human,fan,ceiling fan speed 1,none,4.2,19,1,2026-11-13,fanspeed1,
+nonhuman_ceiling_fan_speed3_4.2m,non_human,fan,ceiling fan speed 3,none,4.2,19,1,2026-11-13,fanspeed3,
+nonhuman_ceiling_fan_speed4_4.2m,non_human,fan,ceiling fan speed 4,none,4.2,19,1,2026-11-13,fanspeed4,contains stray detections near 1.9 m
+nonhuman_pendulum_bottle_1.5m,non_human,pendulum,bottle pendulum swinging,none,1.5,18.9,1,2026-11-29,2026_11_29_22_19_37_bottle,
+nonhuman_cloth_in_fan_breeze_1.5m_a,non_human,cloth,cloth hanging in fan breeze,none,1.5,11.1,1,2026-11-29,2026_11_29_22_35_58_cloth_hanging,sensor also reports ceiling fan (4.3 m) and reflection (7.9 m)
+nonhuman_cloth_in_fan_breeze_1.5m_b,non_human,cloth,cloth hanging in fan breeze,none,1.5,11.1,1,2026-11-30,2026_11_30_21_50_51_clothmulti_fannotdet,reflection at 8 m removed by range gate
+human_P01_standing_still_1-3m,human,person,standing still,P01,2.0,19,1,2026-11-02,standingstill_(1to3 and 3to1)_0,stood at 1 m then 3 m and back
+human_P01_standing_still_1.5-3m_b,human,person,standing still,P01,2.2,19,1,2026-11-02,"standingstill__(1.5,3)_different",
+human_P01_sitting_still_1.5-3m,human,person,sitting still,P01,1.7,19,1,2026-11-02,sittingstill_(1.5to3)__0,
+human_P01_sitting_fidgeting_1.5-3m,human,person,sitting with movement,P01,1.9,19,1,2026-11-02,sittingstill__withmovement(1.5to3),
+human_P01_lying_still_2m,human,person,lying still,P01,3.4,19,1,2026-11-02,lyingstill_withlittlemovement_2m,only 59% of frames detected
+human_P01_moving_across_grid,human,person,moving across grid,P01,2.2,19,1,2026-11-02,movingacrossgrid,
+human_P01_walking_slowly,human,person,walking slowly,P01,1.9,19,1,2026-11-02,walkingslowly,
+human_P01_walking_left_to_right,human,person,walking left to right,P01,2.2,19,1,2026-11-02,walking_lefttoright,
+human_P01_walking_diagonal,human,person,walking diagonally,P01,1.7,19,1,2026-11-02,walkingdiagonally,
+human_P01_walking_random_slow,human,person,walking random slow,P01,2.1,19,1,2026-11-02,walkingrandomslow,
+human_P01_walking_random_fast,human,person,walking random fast,P01,2.3,19,1,2026-11-02,walkingrandomfast,
+human_P01_wait_then_leave,human,person,waits then leaves,P01,,19,0,2026-11-02,wait_leave,excluded: presence changes mid-recording with no annotations
+human_P01_standing_still_3.5m,human,person,standing still,P01,3.4,19.0,1,2026-11-29,2026_11_29_22_47_13_standing__still_3.5m,
+human_P01_sitting_still_3.5m,human,person,sitting still,P01,3.5,19.0,1,2026-11-29,2026_11_29_22_50_21__sitting_-still_3.5m,
+human_P01_walking_3.5m,human,person,walking,P01,3.5,19.0,1,2026-11-29,2026_11_29_22_54_31__walking_3.5m,
+human_P01_sitting_fidgeting_2m,human,person,sitting with movement,P01,2.1,19.0,1,2026-11-30,2026_11_30_22_05_49_personSitting_1.5m_h,folder said 1.5 m; sensor measured 1.8-2.5 m
+human_P02_standing_still_2m,human,person,standing still,P02,2.4,19.0,1,2026-11-30,2026_11_30_22_15_26_standing_still_2m,second participant (roommate)

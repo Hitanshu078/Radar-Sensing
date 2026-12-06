@@ -1,0 +1,61 @@
+EVALUATION: leave-one-participant-out (no recording is ever in both train and test)
+Window 5.0s / step 1.0s / smoothing last 5 windows
+================================================================
+END-TO-END 'is a human present?' (clutter rules + classifier)
+Balanced accuracy (raw windows):      0.6035
+Balanced accuracy (smoothed, causal): 0.5872
+
+              precision    recall  f1-score   support
+
+       human     1.0000    0.5872    0.7399      2265
+    no_human     0.0000    0.0000    0.0000         0
+
+    accuracy                         0.5872      2265
+   macro avg     0.5000    0.2936    0.3700      2265
+weighted avg     1.0000    0.5872    0.7399      2265
+
+CONFUSION MATRIX (smoothed) labels=['human', 'no_human']
+[[1330  935]
+ [   0    0]]
+
+Classifier alone (human vs moving non-human): balanced acc 0.6200
+
+SANITY CHECKS
+  range-only baseline balanced acc: 0.7243
+  old within-session split (optimistic): 0.9392
+  human windows removed by clutter rule: 0.0%
+  untestable groups (single-class training): ['none']
+
+PER-SESSION
+                        session_id label object  frames_detected_%  acc_raw  acc_smooth  clutter_rule_%  no_detection_%
+          human_P01_lying_still_2m human person               58.8    0.465       0.423             0.0            50.7
+      human_P01_moving_across_grid human person               99.5    0.906       0.930             0.0             0.0
+human_P01_sitting_fidgeting_1.5-3m human person               99.8    0.221       0.214             0.0             0.0
+    human_P01_sitting_fidgeting_2m human person               99.9    0.477       0.451             0.0             0.0
+    human_P01_sitting_still_1.5-3m human person               99.8    0.743       0.729             0.0             0.0
+      human_P01_sitting_still_3.5m human person               93.4    0.935       0.928             0.0             5.9
+     human_P01_standing_still_1-3m human person               99.9    0.933       0.950             0.0             0.0
+ human_P01_standing_still_1.5-3m_b human person               99.8    0.823       0.858             0.0             0.0
+     human_P01_standing_still_3.5m human person               96.6    0.971       0.957             0.0             2.9
+            human_P01_walking_3.5m human person               99.8    0.179       0.139             0.0             0.0
+        human_P01_walking_diagonal human person               95.8    0.437       0.413             0.0             0.0
+   human_P01_walking_left_to_right human person               97.8    0.205       0.173             0.0             2.4
+     human_P01_walking_random_fast human person               93.1    0.213       0.041             0.0             0.0
+     human_P01_walking_random_slow human person               93.2    0.378       0.354             0.0             6.3
+          human_P01_walking_slowly human person               99.8    0.409       0.433             0.0             0.0
+       human_P02_standing_still_2m human person               99.9    1.000       1.000             0.0             0.0
+
+FEATURE IMPORTANCES (final model)
+          feature  importance
+   doppler_excess    0.234222
+   sign_flip_rate    0.164824
+      moving_frac    0.120746
+ radial_spread_mm    0.115874
+            v_std    0.076373
+        v_absmean    0.075851
+   net_vs_doppler    0.060431
+radial_speed_mm_s    0.059071
+    az_spread_deg    0.043940
+         v_r_corr    0.042758
+        jump_frac    0.005627
+         coverage    0.000283

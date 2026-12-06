@@ -1,0 +1,16 @@
+session_id,label,object,frames_detected_%,acc_raw,acc_smooth,clutter_rule_%,no_detection_%,false_alarms_per_min,false_alarm_time_%
+session_empty_room,non_human,static_clutter,0.9,1.0,1.0,0.0,100.0,0.0,0.0
+session_fanspeed1,non_human,fan,96.9,0.027,0.044,0.0,2.7,0.51,95.6
+session_fanspeed3,non_human,fan,99.0,0.955,0.962,0.0,0.0,0.37,3.8
+session_fanspeed4,non_human,fan,95.2,0.212,0.159,0.0,1.6,2.48,84.1
+session_lying_still,human,person,58.8,0.512,0.512,0.0,48.8,,
+session_moving_across_grid,human,person,99.5,0.979,0.986,0.0,0.0,,
+session_sittingstill_close,human,person,99.8,0.994,1.0,0.0,0.0,,
+session_sittingstill_movement,human,person,99.8,0.81,0.871,0.0,0.0,,
+session_standingstill,human,person,99.9,1.0,1.0,0.0,0.0,,
+session_standingstill_different,human,person,99.8,1.0,1.0,0.0,0.0,,
+session_walking_diagonally,human,person,95.8,0.986,1.0,0.0,0.0,,
+session_walking_lefttoright,human,person,97.8,0.951,0.972,0.0,2.8,,
+session_walking_randomfast,human,person,93.1,0.985,1.0,0.0,1.5,,
+session_walking_randomslow,human,person,93.2,0.937,0.93,0.0,5.6,,
+session_walkingslowly,human,person,99.8,1.0,1.0,0.0,0.0,,

@@ -1,0 +1,8 @@
+session_id,label,object,frames_detected_%,acc_raw,acc_smooth,clutter_rule_%,no_detection_%,false_alarms_per_min,false_alarm_time_%
+empty_room,non_human,static_clutter,0.9,1.0,1.0,0.0,100.0,0.0,0.0
+nonhuman_ceiling_fan_speed1_4.2m,non_human,fan,96.9,0.04,0.03,0.0,2.0,0.57,97.0
+nonhuman_ceiling_fan_speed3_4.2m,non_human,fan,99.0,0.662,0.698,0.0,0.0,3.35,30.2
+nonhuman_ceiling_fan_speed4_4.2m,non_human,fan,95.2,0.024,0.006,0.0,1.2,0.35,99.4
+nonhuman_cloth_in_fan_breeze_1.5m_a,non_human,cloth,99.7,0.0,0.0,0.0,0.0,0.41,100.0
+nonhuman_cloth_in_fan_breeze_1.5m_b,non_human,cloth,86.0,0.135,0.146,0.0,13.5,0.31,85.4
+nonhuman_pendulum_bottle_1.5m,non_human,pendulum,98.4,0.008,0.008,0.0,0.8,0.45,99.2

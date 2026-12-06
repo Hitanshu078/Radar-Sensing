@@ -1,0 +1,8 @@
+{
+  "group_by": "object",
+  "balanced_acc_raw": 0.28103946102021177,
+  "balanced_acc_smoothed": 0.28392685274302215,
+  "classifier_only": 0.11387900355871886,
+  "range_only_baseline": 0.3096085409252669,
+  "old_chrono_split": 0.939244951712028
+}
