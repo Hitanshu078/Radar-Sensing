@@ -26,6 +26,7 @@ The same model runs live from the sensor (`live_demo.py`).
 9. [Repository layout](#9-repository-layout)
 10. [Reproduce](#10-reproduce)
 11. [Live demo](#11-live-demo)
+12. [References](#12-references)
 
 ---
 
@@ -479,3 +480,46 @@ python live_demo.py --replay data/raw/human_P01_walking_slowly --speed 3
 ```
 
 Options: `--no-plot` for terminal output only, `--log decisions.csv` to save every decision, `--seen-model` to replay with the final model instead.
+
+---
+
+## 12. References
+
+Only papers that bear directly on a choice made in this project are listed. Each entry says which part of the work it supports.
+
+**FMCW radar and micro-Doppler (§1, §5.1)**
+
+1. A. G. Stove, "Linear FMCW radar techniques," *IEE Proceedings F – Radar and Signal Processing*, vol. 139, no. 5, pp. 343–350, 1992.
+   The FMCW principle the LD2450 uses, including the range resolution ΔR = c / (2B) in §1.2.
+2. V. C. Chen, F. Li, S.-S. Ho and H. Wechsler, "Micro-Doppler effect in radar: phenomenon, model, and simulation study," *IEEE Transactions on Aerospace and Electronic Systems*, vol. 42, no. 1, pp. 2–21, 2006.
+   Rotating and vibrating parts (fan blades, a pendulum) produce Doppler without moving the body as a whole. This is the physical basis for `doppler_excess` and `sign_flip_rate`.
+3. Y. Kim and H. Ling, "Human activity classification based on micro-Doppler signatures using a support vector machine," *IEEE Transactions on Geoscience and Remote Sensing*, vol. 47, no. 5, pp. 1328–1337, 2009.
+   Hand-crafted Doppler features fed to a classical classifier, the same approach as this project's feature + Random Forest design.
+4. S. Z. Gurbuz and M. G. Amin, "Radar-based human-motion recognition with deep learning: Promising applications for indoor monitoring," *IEEE Signal Processing Magazine*, vol. 36, no. 4, pp. 16–28, 2019.
+   Survey of indoor human-motion recognition with radar; places the hand-crafted-feature approach used here alongside deep-learning alternatives.
+
+**Human presence vs. non-human motion with low-cost FMCW radar (§2, §6, §8)**
+
+5. S. M. Kahya, M. S. Yavuz and E. Steinbach, "HOOD: Real-Time Human Presence and Out-of-Distribution Detection Using FMCW Radar," arXiv:2308.02396, 2023 (v2 2024).
+   The same problem: non-human "disturbers" cause false human detections on a low-cost FMCW radar. HOOD frames them as out-of-distribution, which relates to this project's poor result on unseen object types (§6.4).
+6. H. Trinh and G. Shaker, "Lightweight Range–Angle Imaging Based Algorithm for Quasi-Static Human Detection on Low-Cost FMCW Radar," arXiv:2602.14001, 2026.
+   Sitting and lying people give very weak Doppler and are hard to detect. This matches the `lying_still` failure in §6.3 and the limitation in §8.
+
+**Tracking (§4.2)**
+
+7. Y. Bar-Shalom and T. E. Fortmann, *Tracking and Data Association*. Academic Press, 1988.
+   Nearest-neighbour data association, the rule used to keep one track per frame.
+
+**Classifier (§5)**
+
+8. L. Breiman, "Random Forests," *Machine Learning*, vol. 45, no. 1, pp. 5–32, 2001.
+   The classifier and its Gini feature importances (§5.1, §5.2).
+
+**Evaluation and data leakage (§6, §7)**
+
+9. S. Kaufman, S. Rosset, C. Perlich and O. Stitelman, "Leakage in data mining: Formulation, detection, and avoidance," *ACM Transactions on Knowledge Discovery from Data*, vol. 6, no. 4, art. 15, 2012.
+   Defines the kind of leakage that inflated v1 to 92 % (§7).
+10. S. Saeb, L. Lonini, A. Jayaraman, D. C. Mohr and K. P. Kording, "The need to approximate the use-case in clinical machine learning," *GigaScience*, vol. 6, no. 5, 2017.
+    Shows that record-wise splits overestimate accuracy compared with subject-wise splits. This motivates leave-one-recording-out and leave-one-person-out evaluation (§6.1).
+11. K. H. Brodersen, C. S. Ong, K. E. Stephan and J. M. Buhmann, "The balanced accuracy and its posterior distribution," in *Proc. 20th International Conference on Pattern Recognition (ICPR)*, 2010, pp. 3121–3124.
+    Why balanced accuracy is the headline metric when classes are imbalanced (2.6× more human windows).
